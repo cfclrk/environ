@@ -1,23 +1,35 @@
 name: CI
 
 on:
-  push:
-    paths-ignore: ['**.md']
   pull_request:
     paths-ignore: ['**.md']
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
 
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        os: [ubuntu-latest, macOS-latest]
+        emacs: ["24.1", "release-snapshot"]
 
     steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+
     - name: Set up Emacs
       uses: purcell/setup-emacs@master
       with:
-        version: "30.2"
+        version: ${{ matrix.emacs }}
 
     - name: Install Eldev
       run: |
@@ -25,14 +37,11 @@ jobs:
           https://raw.github.com/doublep/eldev/master/webinstall/github-eldev \
           | sh
 
-    - name: Checkout
-      uses: actions/checkout@v3
-
-    - name: Test the project
+    - name: Run tests
       run: |
-        eldev -vT test
         eldev -vT compile --warnings-as-errors
+        eldev -vT test
 
-    - name: Lint the project
+    - name: Lint
       run: |
         eldev -T lint

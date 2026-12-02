@@ -2,7 +2,7 @@
 
 ;; Author: Chris Clark <cfclrk@gmail.com>
 ;; Version: 0.0.1
-;; Package-Requires: ((emacs "24.1") (dash "2.17.0") (f "0.20.0") (s "1.12.0"))
+;; Package-Requires: ((emacs "24.4") (dash "2.17.0") (f "0.20.0") (s "1.12.0"))
 ;; URL: https://github.com/cfclrk/environ
 ;; Keywords: tools
 
@@ -191,13 +191,13 @@ For example:
   (environ-str-to-pairs \"A=a\nB=b\")
   ;;=> ((A a) (B b))"
   (->> str
-      s-trim
-      s-lines
-      (--filter (let ((line (s-trim it)))
-                 (and (not (s-blank? line))
-                      (not (s-starts-with? "#" line))
-                      (s-contains? "=" line))))
-      environ-lines-to-pairs))
+       s-trim
+       s-lines
+       (--filter (let ((line (s-trim it)))
+                   (and (not (s-blank? line))
+                        (not (s-starts-with? "#" line))
+                        (s-contains? "=" line))))
+       environ-lines-to-pairs))
 
 (defun environ-lines-to-pairs (lines)
   "Return a list of pairs of LINES."

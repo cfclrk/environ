@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        emacs: ["24.1", "release-snapshot"]
+        emacs: ["24.4", "release-snapshot"]
 
     steps:
     - name: Checkout

@@ -2,7 +2,7 @@
 
 ;; Author: Chris Clark <cfclrk@gmail.com>
 ;; Version: 0.0.1
-;; Package-Requires: ((emacs "24.4") (dash "2.17.0") (f "0.20.0") (s "1.12.0"))
+;; Package-Requires: ((emacs "27.1") (dash "2.17.0") (f "0.20.0") (s "1.12.0"))
 ;; URL: https://github.com/cfclrk/environ
 ;; Keywords: tools
 

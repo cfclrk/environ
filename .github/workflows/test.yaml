@@ -32,10 +32,7 @@ jobs:
         version: ${{ matrix.emacs }}
 
     - name: Install Eldev
-      run: |
-        curl -fsSL \
-          https://raw.github.com/doublep/eldev/master/webinstall/github-eldev \
-          | sh
+      uses: emacs-eldev/setup-eldev@v1
 
     - name: Run tests
       run: |

@@ -1,4 +1,4 @@
-;;; environ-test.el --- Tests for package env  -*- lexical-binding: t;
+;;; environ-test.el --- Tests for package environ  -*- lexical-binding: t; -*-
 
 ;;; Commentary:
 
@@ -127,7 +127,7 @@ REL-PATH is a path relative to this project's root."
   (let ((process-environment '())
         (environ-post-eval-functions '(environ-ignore-bash-vars
                                        (lambda (pairs)
-                                        (cons '("A" "a") pairs))
+                                         (cons '("A" "a") pairs))
                                        (lambda (pairs)
                                          (cons '("B" "b") pairs)))))
     (should (-same-items? '(("A" "a")

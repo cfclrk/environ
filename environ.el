@@ -54,7 +54,7 @@
 
 (defcustom environ-dir (expand-file-name "~/")
   "Directory to prompt for env files.
-This varibale is only used by `environ-set-file' and `environ-unset-file'
+This variable is only used by `environ-set-file' and `environ-unset-file'
 when they are run interactively."
   :group 'environ
   :type 'directory)
@@ -211,7 +211,7 @@ For example:
 
 (defun environ-ignore-bash-vars (pairs)
   "Remove DISPLAY, PWD, SHLVL, and _ from PAIRS.
-Bash initializes these environment varibales in every bash process. If any
+Bash initializes these environment variables in every bash process. If any
 of these are different in the bash subprocess, it's probably not something
 you care about. This is the default post-eval function."
   (let ((ignored-vars '("DISPLAY" "PWD" "SHLVL" "_")))

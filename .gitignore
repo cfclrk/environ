@@ -1,6 +1,7 @@
 /.eldev
 /Eldev-local
 environ-autoloads.el
+*.elc
 
 # AI
 /.agent-shell/

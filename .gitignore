@@ -1,5 +1,6 @@
-/.cask
 /.eldev
 /Eldev-local
 environ-autoloads.el
+
+# AI
 /.agent-shell/

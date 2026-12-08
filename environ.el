@@ -44,7 +44,7 @@
   "Utilities to set and unset environment variables in Emacs."
   :group 'environment
   :prefix "environ-"
-  :link '(url-link :tag "GitHub" "https://github.com/cfclrk/env"))
+  :link '(url-link :tag "GitHub" "https://github.com/cfclrk/environ"))
 
 (defconst environ-project-dir
   (file-name-directory (if load-in-progress
@@ -56,14 +56,14 @@
   "Directory to prompt for env files.
 This varibale is only used by `environ-set-file' and `environ-unset-file'
 when they are run interactively."
-  :group 'env
+  :group 'environ
   :type 'directory)
 
 (defcustom environ-pre-eval-functions nil
   "A list of functions to run before shell evaluation.
 Each function must accept a list of pairs and return an updated list of
 pairs."
-  :group 'env
+  :group 'environ
   :type 'hook)
 
 (defcustom environ-post-eval-functions
@@ -71,7 +71,7 @@ pairs."
   "A list of functions to run after shell evaluation.
 Each function must accept a list of pairs and return an updated list of
 pairs."
-  :group 'env
+  :group 'environ
   :type '(hook :options (environ-ignore-bash-vars)))
 
 ;;; Files
